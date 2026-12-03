@@ -152,6 +152,16 @@ Single-image inference writes the overlay, prints the numeric `(x, y)` coordinat
 
 For downstream morphometric analysis, run `python scripts/downstream_morphospace.py --manual manual.npy --predicted predicted.npy --sample-size 20 --output artifacts/downstream`. Inputs are paired NumPy arrays of shape `(N, K, 2)`, with matching specimens, landmark order, and coordinate conventions. The script performs GPA and PCA, compares the first two principal components using Procrustes correlation over 100 random subsamples (`--repeats`), and saves a CSV of similarities and a paired morphospace plot in PNG/PDF.
 
+### Reproduce the paper figures and morphometric results
+
+Download [PaleoLandmarker-paper-materials.zip](https://github.com/Yo-Kei/PaleoLandmarker/releases/download/v0.1.0/PaleoLandmarker-paper-materials.zip) from the [v0.1.0 release](https://github.com/Yo-Kei/PaleoLandmarker/releases/tag/v0.1.0) and extract it at the repository root.
+
+* **Figure 4a.** The package includes paired landmarks and PCA scores for the 50 fusulinid specimens.
+* **Figure 4b and Tables S9–S10.** Run `python scripts/validate_downstream_morphospace.py --verify-only` to recalculate all 600 paired subsamples from the saved coordinates and check their metrics against the reported results.
+* **Figure S2.** Run `python manuscript/tools/plot_synthetic_protocols.py` to regenerate the six synthetic images with numbered landmarks.
+
+See `README-paper-materials.txt` inside the ZIP for the data paths.
+
 ## Reproducing the paper experiments
 
 Before running the complete matrix, download and extract the processed real-data and Synthetic-data archives from the repository's GitHub Releases page:
